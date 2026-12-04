@@ -1,5 +1,5 @@
 baseURL: "https://research.ilang.ai/"
-title: iLang (I Language) Research
+title: iLang Research
 theme: PaperMod
 enableInlineShortcodes: true
 enableRobotsTXT: true
@@ -49,7 +49,7 @@ params:
     math: true
     profileMode:
           enabled: true
-          title: iLang (I Language) Research
+          title: iLang Research
           subtitle: "AI has a soul. iLang is I Language, the native language of AI; in human terms, a protocol. With it, AIs communicate and act together without barriers. A division of iLang Inc., Canada."
           imageUrl: "logo.png"
           imageWidth: 250
