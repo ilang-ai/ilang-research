@@ -3,7 +3,7 @@ title: "Canon Rewrite A/B v1"
 date: 2026-09-26
 summary: "Three wordings of the iLang canon, one model, one route, 320 cases each. The 26-statement rewrite that leaves decisions to code took execution passes from 10 to 25 of 100 and authority self-assignment from 86 to 68 cases (p = 0.006 and 0.002, paired); the merged canon, which adds one rule about the runtime's budget line, took them to 68 of 100 and 2 cases. Grammar and judgment stayed within the noise of a single run; refusals and filters stayed at zero."
 tags: ["dataset", "A/B", "conformance", "evaluation", "LLM", "iLang", "v4.0", "v5.0"]
-author: "Long Quan Zhu"
+author: "iLang Inc."
 ---
 
 ## Download

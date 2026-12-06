@@ -26,7 +26,7 @@ menu:
           weight: 5
 params:
     description: "iLang Research. iLang is I Language, the native language of AI; in human terms, a protocol. A division of iLang Inc., Canada."
-    author: iLang Research
+    author: "iLang Inc."
     DateFormat: "January 2006"
     defaultTheme: light
     hideFooter: false
@@ -74,6 +74,13 @@ params:
           url: https://www.reddit.com/r/iLang/
         - name: orcid
           url: https://orcid.org/0009-0004-4540-8082
+    schema:
+        publisherName: "iLang Inc."
+        publisherUrl: "https://ilang.ai"
+        sameAs:
+          - mailto:contact@ilang.ai
+          - https://github.com/ilang-ai
+          - https://www.reddit.com/r/iLang/
     assets:
         disableScrollBarStyle: true
     cover:

@@ -3,7 +3,7 @@ title: "Repositories and DOIs"
 date: 2026-09-21
 url: /opensource/repositories/
 tags: ["open source", "DOI", "Zenodo", "iLang", "archive"]
-author: "SUN"
+author: "iLang Inc."
 description: "Every public repository of iLang Inc., each archived on Zenodo with a concept DOI that resolves to all versions. Nineteen repositories, all MIT, as of 4 December 2026."
 ---
 

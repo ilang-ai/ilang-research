@@ -1,7 +1,11 @@
 {{- /* Site override of the theme partial (2026-09-27). Two additions, both opt-in through front matter:
      schemaType    the schema.org type of a page, default BlogPosting as in the theme
      schemaAuthor  a map with type, name and url for the author, default the theme behaviour
+     Two more since 2026-12-06, both read from config.yml (params.schema):
+     publisherName, publisherUrl  the publisher of every page, default the site title as in the theme;
+                                  an author equal to publisherName is that organization, not a person
      Everything else is the theme partial unchanged. */ -}}
+{{- $pubName := site.Params.schema.publisherName | default site.Title -}}
 {{ if .IsHome }}
 <script type="application/ld+json">
 {
@@ -113,6 +117,12 @@
     "name": {{ $v }}
   }
   {{- end }}],
+    {{- else if (eq . $pubName) -}}
+  {
+    "@type": "Organization",
+    "name": {{ . }}{{ with site.Params.schema.publisherUrl }},
+    "url": {{ . }}{{ end }}
+  },
     {{- else -}}
   {
     "@type": "Person",
@@ -127,7 +137,8 @@
   },
   "publisher": {
     "@type": "{{- ( site.Params.schema.publisherType | default "Organization") | title -}}",
-    "name": {{ site.Title }},
+    "name": {{ $pubName }},{{ with site.Params.schema.publisherUrl }}
+    "url": {{ . }},{{ end }}
     "logo": {
       "@type": "ImageObject",
       "url": {{ site.Params.assets.favicon | default "favicon.ico" | absURL }}

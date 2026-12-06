@@ -3,7 +3,7 @@ title: "The Inductive Dilemma of AI Hallucination: Epistemological Limitations o
 date: 2026-03-09
 url: /papers/ai-hallucination/
 tags: ["AI hallucination","epistemology","induction","LLM","Hume"]
-author: "SUN"
+author: "Long Quan Zhu"
 description: "AI hallucination is not an engineering bug — it is the epistemological ceiling of inductive reasoning. Published on ResearchGate, SSRN (IN REVIEW), ChinaXiv."
 ---
 

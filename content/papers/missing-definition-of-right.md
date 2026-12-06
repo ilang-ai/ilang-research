@@ -3,7 +3,7 @@ title: "The Missing Definition of Right: An Axiomatic Protocol for AI Judgment, 
 date: 2026-09-21
 url: /papers/missing-definition-of-right/
 tags: ["AI hallucination","AI judgment","LLM evaluation","protocol conformance","structured hallucination","iLang"]
-author: "SUN"
+author: "Long Quan Zhu"
 description: "Hallucination is a specification problem, not a precision problem. With four axioms, an eleven-dimension judgment vector and a fixed decision function defining what is right, 45 model deployments largely master protocol form (median 0.83) and fail protocol action (median 0.11); an inexpensive judge held to the definition agrees with written rules 68.4% → 80.9% in production. Preprint v1.2, DOI 10.5281/zenodo.22960030."
 ---
 

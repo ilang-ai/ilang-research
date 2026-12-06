@@ -3,7 +3,7 @@ title: "iLang Judge Observations (daily stream)"
 date: 2026-09-26
 summary: "Every decision two production bots were about to make, judged by the iLang v5.0 reference function and published daily on Hugging Face, one line per event, without the conversation text: the eleven-dimension vector, its probabilities and confidences, the f_v5 mode, the deciding step, the model's own direct five-class answer and whether it disagreed with the mode (an internal-consistency measure, not a second judge)."
 tags: ["dataset", "judgment", "agents", "production", "iLang", "v5.0", "stream"]
-author: "Long Quan Zhu"
+author: "iLang Inc."
 ---
 
 ## Where it lives

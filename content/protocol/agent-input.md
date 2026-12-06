@@ -3,7 +3,7 @@ title: "Agent Input Authority Mapping"
 date: 2026-09-27
 url: /protocol/agent-input/
 tags: ["iLang", "protocol", "judgment layer", "prompt injection", "agent security", "v5.0"]
-author: "SUN"
+author: "iLang Inc."
 description: "How the existing iLang v5.0 judgment layer handles prompt injection, self-replication, and privilege inheritance without new rules."
 images: ["favicon.png"]
 schemaType: "TechArticle"

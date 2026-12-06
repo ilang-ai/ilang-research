@@ -42,7 +42,7 @@
       {{- if site.Copyright }}
       <span>{{ site.Copyright | markdownify }}</span>
       {{- else }}
-      <span>&copy; {{ now.Year }} {{ site.Title }}</span>
+      <span>&copy; {{ now.Year }} {{ site.Params.schema.publisherName | default site.Title }}</span>
       {{- end }}
       {{- end }}
       {{- with site.Params.footer.text }}

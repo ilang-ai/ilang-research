@@ -3,7 +3,7 @@ title: "Judgment Calibration Dataset v1"
 date: 2026-09-08
 summary: "24-day longitudinal record of AI agent judgment calibration in production. 152 operator messages (41 explicit tuning instructions), 1,062 user messages, 2,162 API calls, plus a 14-day WeChat calibration log. Every figure traceable to a file."
 tags: ["dataset", "alignment", "judgment", "iLang", "v5.0"]
-author: "Long Quan Zhu"
+author: "iLang Inc."
 ---
 
 ## Download

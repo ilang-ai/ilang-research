@@ -3,7 +3,7 @@ title: "v5.0 Empirical Round 1"
 date: 2026-09-26
 summary: "f_v5, computed from four models' weighted reading of the eleven dimensions, matched what the operator wanted on 13 of 157 in-scope events exactly (0.0828, Wilson 95 % 0.049 to 0.1365) and on 60 of 157 across the five classes (0.3822); the bot itself matched on 7 of 30 corrections where its mode could be read; on the 112 controls the operator let stand, f_v5 would have changed the bot's decision on 102 exactly and on 63 across the five classes (five-class agreement 0.4375, Wilson 95 % 0.3492 to 0.5299, against a baseline of 1 by construction). Result case A+C, CX-007 registered against f_v5_STEP-4_S_bands; truth is the operator's confirmation on 17 events, the models' merged label elsewhere. The weighted measurement of T2 did not win its first round: MAE 0.1027 against 0.1043 for a plain mean and 0.0989 for the best single model. The canon's normative text is unchanged."
 tags: ["dataset", "evaluation", "judgment", "conformance", "LLM", "iLang", "v5.0"]
-author: "Long Quan Zhu"
+author: "iLang Inc."
 ---
 
 ## Download

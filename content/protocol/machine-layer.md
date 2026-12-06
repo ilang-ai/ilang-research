@@ -3,7 +3,7 @@ title: "IML — the I-Lang Machine Layer"
 date: 2026-09-21
 url: /protocol/machine-layer/
 tags: ["iLang", "IML", "protocol", "machine layer", "AI-to-AI"]
-author: "SUN"
+author: "iLang Inc."
 description: "IML is a machine form of iLang v4.x declarations: fixed-width codes derived from the canon, for agent-to-agent transport. Experimental, versioned at 0.5.1, MIT."
 ---
 

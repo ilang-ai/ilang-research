@@ -3,7 +3,7 @@ title: "AI See — Give AI Eyes"
 date: 2026-03-04
 url: /opensource/ai-see/
 tags: ["AI See","URL to Markdown","open source"]
-author: "SUN"
+author: "iLang Inc."
 description: "AI See converts any public URL to clean Markdown, giving AI systems the ability to read the web. Zero cost, zero registration, zero API key."
 ---
 

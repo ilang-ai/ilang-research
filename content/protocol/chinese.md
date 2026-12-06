@@ -3,7 +3,7 @@ title: "Chinese iLang (爱语言) — Compression via Classical Poetry"
 date: 2026-03-11
 url: /protocol/chinese/
 tags: ["iLang","Chinese","compression","poetry","满江红"]
-author: "SUN"
+author: "iLang Inc."
 description: "Chinese iLang uses classical poetry as its carrier — users copy a poem, paste it to a Chinese AI assistant, and the assistant applies the compression."
 ---
 

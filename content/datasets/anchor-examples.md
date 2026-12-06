@@ -3,7 +3,7 @@ title: "Anchor Examples v1"
 date: 2026-09-26
 summary: "One hundred anchor scenarios for ten dimensions of the iLang v5.0 judgment vector: five levels per dimension, one Chinese and one English sentence each, drafted by Meta's Muse agent from the canon's definitions and reviewed by the authors (nine changes). The open set of Part II §5, published here because the canon's v5.0 text is sealed."
 tags: ["dataset", "anchors", "judgment", "labeling", "iLang", "v5.0"]
-author: "Long Quan Zhu"
+author: "iLang Inc."
 ---
 
 ## Download

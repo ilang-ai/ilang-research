@@ -3,7 +3,7 @@ title: "Selective Forgetting in Large Language Models: Why Memory Pruning Outper
 date: 2026-03-10
 url: /papers/selective-forgetting/
 tags: ["selective forgetting","memory","LLM","context window"]
-author: "SUN"
+author: "Long Quan Zhu"
 description: "Draft — Exploring why teaching AI to forget strategically is more valuable than teaching it to remember everything."
 ---
 

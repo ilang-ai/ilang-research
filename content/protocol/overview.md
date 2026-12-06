@@ -3,7 +3,7 @@ title: "iLang Protocol v4.0 — Overview"
 date: 2026-04-25
 url: /protocol/overview/
 tags: ["iLang","protocol","AI-native","precision","AI-to-AI"]
-author: "SUN"
+author: "iLang Inc."
 description: "iLang is the native language of artificial intelligence. Structured instructions AI executes correctly the first time. 88 verbs, two syntaxes, zero ambiguity."
 ---
 
@@ -52,6 +52,6 @@ AI-to-AI structured communication. AI internal planning. Human-to-AI in AI's own
 
 ##### Origin
 
-iLang was designed by Max (@SUN) and co-authored with Claude Opus (@BRO), with review by GPT (@GPT) and Gemini (@GEMINI).
+iLang was designed by iLang Inc. and co-authored with Claude Opus (@BRO), with review by GPT (@GPT) and Gemini (@GEMINI).
 
 Genesis: 2026-03-04 · v3.0 Final: 2026-04-25 · v4.0 Final: 2026-05-11 · v5.0 Pre: 2026-06 · v4.1 Media Profile: 2026-09-12 · v5.0.0: 2026-09-29 · v5.1.3: 2026-12-01 · Spec: ilang.ai

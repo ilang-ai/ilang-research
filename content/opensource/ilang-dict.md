@@ -3,7 +3,7 @@ title: "ilang-dict — PUBLIC Dictionary"
 date: 2026-03-04
 url: /opensource/ilang-dict/
 tags: ["iLang","dictionary","open source"]
-author: "SUN"
+author: "iLang Inc."
 description: "The iLang dictionary. 88 verbs, 29 core modifiers plus a 20-key media profile, 25 entities (17 addressable, 8 role), 8 execution declarations. MIT License."
 ---
 

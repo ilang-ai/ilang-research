@@ -109,10 +109,10 @@ Kept:
 
 ```bibtex
 @dataset{zhu2026judgment,
-  author    = {Zhu, Long Quan},
+  author    = {{iLang Inc.}},
   title     = {Judgment Calibration Dataset: 24-Day Longitudinal Record of AI Agent Calibration in Production},
   year      = {2026},
-  publisher = {I-Lang Research, iLang Inc.},
+  publisher = {iLang Inc.},
   url       = {https://github.com/ilang-ai/ilang-research},
   license   = {MIT}
 }
