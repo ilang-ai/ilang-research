@@ -2,7 +2,7 @@
      as a row. Each row's words are the page's own title, summary and date line. */ -}}
 {{- define "main" }}
 {{- $path := trim .RelPermalink "/" | replaceRE "/" " / " }}
-{{- $host := (urls.Parse site.BaseURL).Host | default "research.ilang.ai" }}
+{{- $host := (urls.Parse site.BaseURL).Host | default "ilang.ai" }}
 {{- $pages := union .RegularPages .Sections }}
 {{- $paginator := .Paginate $pages }}
 

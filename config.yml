@@ -1,8 +1,8 @@
-baseURL: "https://research.ilang.ai/"
+baseURL: "https://ilang.ai/research/"
 title: iLang Research
 theme: PaperMod
 enableInlineShortcodes: true
-enableRobotsTXT: true
+enableRobotsTXT: false
 pagination:
   pagerSize: 20
 taxonomies:

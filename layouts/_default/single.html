@@ -2,7 +2,7 @@
      two columns by the stylesheet, then the tags. The text inside .post-content is the rendered Markdown, untouched. */ -}}
 {{- define "main" }}
 {{- $path := trim .RelPermalink "/" | replaceRE "/" " / " }}
-{{- $host := (urls.Parse site.BaseURL).Host | default "research.ilang.ai" }}
+{{- $host := (urls.Parse site.BaseURL).Host | default "ilang.ai" }}
 
 <article class="post-single">
   <header class="page-hero post-header">

@@ -8,7 +8,7 @@ Academic website for iLang protocol research.
 
 **iLang (I Language) Research** is a division of iLang Inc., Canada.
 
-- Website: https://research.ilang.ai
+- Website: https://ilang.ai/research/
 - Protocol: https://ilang.ai
 - Contact: contact@ilang.ai
 - GitHub: https://github.com/ilang-ai

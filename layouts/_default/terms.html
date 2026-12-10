@@ -1,6 +1,6 @@
 {{- /* Every tag, with the number of pages that carry it. */ -}}
 {{- define "main" }}
-{{- $host := (urls.Parse site.BaseURL).Host | default "research.ilang.ai" }}
+{{- $host := (urls.Parse site.BaseURL).Host | default "ilang.ai" }}
 
 <header class="page-hero page-header">
   <div class="container" data-path="{{ $host }} / {{ trim .RelPermalink "/" | replaceRE "/" " / " }}">

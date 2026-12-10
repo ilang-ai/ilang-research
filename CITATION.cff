@@ -1,9 +1,9 @@
 cff-version: 1.2.0
 message: "If you use ilang-research, please cite it as below."
-title: "iLang Research: the source of research.ilang.ai"
+title: "iLang Research: the source of ilang.ai/research/"
 abstract: >-
   The site of iLang Research, the research division of iLang Inc., Canada,
-  published at research.ilang.ai. It collects the protocol papers, datasets,
+  published at ilang.ai/research/. It collects the protocol papers, datasets,
   open-source records and archive pages behind the iLang protocol. Built with
   Hugo and the PaperMod theme and deployed on Cloudflare Pages.
 type: software
@@ -13,7 +13,7 @@ authors:
 repository-code: "https://github.com/ilang-ai/ilang-research"
 url: "https://github.com/ilang-ai/ilang-research"
 license: MIT
-version: "1.10.0"
+version: "1.11.0"
 date-released: "2026-12-10"
 keywords:
   - iLang

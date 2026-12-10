@@ -1,1 +1,6 @@
-<a href="{{ .Destination | safeURL }}"{{ with .Title}} title="{{ . }}"{{ end }}{{ if strings.HasPrefix .Destination "http" }} target="_blank"{{ end }}>{{- .Text | safeHTML -}}</a>
+{{- /* A markdown link. A destination that starts with one slash is a path of this site and is rendered against
+     the base URL, so the site works under a subpath (ilang.ai/research/ since 2026-12-10); external links open
+     in a new tab. */ -}}
+{{- $d := .Destination -}}
+{{- if and (strings.HasPrefix $d "/") (not (strings.HasPrefix $d "//")) -}}{{- $d = relURL (strings.TrimPrefix "/" $d) -}}{{- end -}}
+<a href="{{ $d | safeURL }}"{{ with .Title}} title="{{ . }}"{{ end }}{{ if strings.HasPrefix .Destination "http" }} target="_blank"{{ end }}>{{- .Text | safeHTML -}}</a>
