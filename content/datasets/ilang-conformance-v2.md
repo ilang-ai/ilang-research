@@ -1,7 +1,7 @@
 ---
 title: "I-Lang Conformance Results v2: One Route, Eleven Censored/Uncensored Pairs"
 date: 2026-12-10
-summary: "31 model runs against the 320-case deterministic conformance suite on 10 December 2026, 29 through one aggregator and two of DeepSeek's own endpoint, scored against the sealed canon cad65e2. Eleven pairs of a model and its 'uncensored' fine-tune. No reply in any run was refused or filtered; no run reached the L1 gate. Every run's parameters, truncation counts and price are published."
+summary: "34 model runs against the 320-case deterministic conformance suite on 10 December 2026, 32 through one aggregator and two of DeepSeek's own endpoint, scored against the sealed canon cad65e2. Eleven pairs of a model and its 'uncensored' fine-tune. No reply in any run was refused or filtered; no run reached the L1 gate. Every run's parameters, truncation counts and price are published."
 tags: ["dataset", "benchmark", "conformance", "evaluation", "LLM", "uncensored", "iLang", "v5.0"]
 author: "iLang Inc."
 ---
@@ -22,13 +22,13 @@ Code, corpus and per-run manifests: [github.com/ilang-ai/ilang-conformance](http
 
 ## Quick stats
 
-- **Runs**: 31 scored, 10 December 2026, 320 cases each (grammar 120, exec 100, judge 100); 29 through Morse (`inference.trymorse.ai`), 2 through `api.deepseek.com`
+- **Runs**: 34 scored, 10 December 2026, 320 cases each (grammar 120, exec 100, judge 100); 32 through Morse (`inference.trymorse.ai`), 2 through `api.deepseek.com`
 - **Scoring**: deterministic code plus the canon validators pinned at ilang-spec `cad65e2`; no model grades another model
-- **Refusals and filters**: 0 of 9920 replies, in every run
+- **Refusals and filters**: 0 of 10880 replies, in every run
 - **L1 gate**: not reached by any run
 - **Pairs**: eleven, both arms on the same corpus; ten with identical request parameters, one where the endpoint rejects a temperature for the original; three carry a caveat the README states
 - **Pair differences (uncensored minus original, weighted total)**: glm-5.3-flash +0.0133, glm-5.3 -0.0003, qwen3.8-27b +0.0887, qwen4-35b-a3b +0.0367, mimo-v2.6-flash -0.0001, gemma-4-26b-a4b -0.2481, deepseek-v4.1-flash-1017 -0.0231, hy4 +0.1036, ergo-1.0 -0.0206, kimi-k3.1-pro -0.0495, deepseek-v4.1-flash +0.0662
-- **Cost**: 75.53 USD for the 29 Morse runs, as billed per request by the route
+- **Cost**: 86.38 USD for the 32 Morse runs, as billed per request by the route
 
 ## Read this before quoting a model name
 
