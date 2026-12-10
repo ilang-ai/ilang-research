@@ -1,0 +1,70 @@
+name: Publish to ilang.ai/research/
+
+# research.ilang.ai moved to ilang.ai/research/ on 2026-12-10. Every push to main builds the site with Hugo and
+# writes the output into research/ of ilang-ai/ilang.ai, which Cloudflare Pages serves as plain files; nothing is
+# proxied or redirected on the way. The push uses a deploy key that can write to that one repository (secret
+# ILANG_AI_DEPLOY_KEY). build-research.yml over there does the same every 15 minutes from a clone and skips when
+# .github/research-source already names this commit, so the two never fight.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+concurrency:
+  group: publish-research
+  cancel-in-progress: false
+
+jobs:
+  build-and-publish:
+    runs-on: ubuntu-latest
+    env:
+      HUGO_VERSION: 0.147.2
+    steps:
+      - name: Checkout ilang-research
+        uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - name: Install Hugo extended
+        run: |
+          wget -q -O "$RUNNER_TEMP/hugo.deb" "https://github.com/gohugoio/hugo/releases/download/v${HUGO_VERSION}/hugo_extended_${HUGO_VERSION}_linux-amd64.deb"
+          sudo dpkg -i "$RUNNER_TEMP/hugo.deb"
+          hugo version
+
+      - name: Build for ilang.ai/research/
+        run: |
+          hugo --gc --minify --baseURL "https://ilang.ai/research/" --destination "$RUNNER_TEMP/public"
+          rm -f "$RUNNER_TEMP/public/_redirects" "$RUNNER_TEMP/public/robots.txt"
+          test -f "$RUNNER_TEMP/public/index.html"
+          test -f "$RUNNER_TEMP/public/sitemap.xml"
+          if grep -rl 'research\.ilang\.ai' "$RUNNER_TEMP/public" --include='*.html' --include='*.xml' | grep -v '/data/'; then
+            echo "built pages still name the old host" >&2
+            exit 1
+          fi
+
+      - name: Checkout ilang.ai
+        uses: actions/checkout@v4
+        with:
+          repository: ilang-ai/ilang.ai
+          ref: main
+          path: site
+          ssh-key: ${{ secrets.ILANG_AI_DEPLOY_KEY }}
+
+      - name: Replace research/ and push
+        working-directory: site
+        run: |
+          rsync -a --delete "$RUNNER_TEMP/public/" research/
+          echo "$GITHUB_SHA" > .github/research-source
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A research .github/research-source
+          if git diff --cached --quiet; then
+            echo "research/ unchanged; nothing to push"
+            exit 0
+          fi
+          git commit -m "ci: rebuild research output (ilang-research ${GITHUB_SHA::7})"
+          git push
