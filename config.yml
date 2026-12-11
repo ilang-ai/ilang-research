@@ -7,6 +7,16 @@ pagination:
   pagerSize: 20
 taxonomies:
     tag: tags
+# Tag listings stay out of the sitemap (they carry noindex, follow in <head>); Hugo 0.125+ reads sitemap.disable from front matter, set here for both kinds.
+cascade:
+    - _target:
+          kind: taxonomy
+      sitemap:
+          disable: true
+    - _target:
+          kind: term
+      sitemap:
+          disable: true
 menu:
     main:
         - name: Papers
