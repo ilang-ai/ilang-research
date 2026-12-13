@@ -44,7 +44,7 @@ AI-to-AI structured communication. AI internal planning. Human-to-AI in AI's own
 
 ##### Resources
 
-+ [Protocol Specification](https://github.com/ilang-ai/ilang-spec): canon 5.2.3 (SPEC-v5.0.md, released 2026-12-10); the expression line is v4.2 (media regions) on v4.1 (media profile)
++ [Protocol Specification](https://github.com/ilang-ai/ilang-spec): canon [5.2.3](https://github.com/ilang-ai/ilang-spec/releases/tag/v5.2.3) (SPEC-v5.0.md, released 2026-12-10), version DOI [10.5281/zenodo.25068440](https://doi.org/10.5281/zenodo.25068440); the expression line is v4.2 (media regions) on v4.1 (media profile)
 + [Dictionary](https://github.com/ilang-ai/ilang-dict): 2.3.3; 88 verbs, 29 core modifiers plus a 20-key media profile, 25 entities
 + [Official Website](https://ilang.ai)
 + [Specification](https://ilang.ai/spec/)
