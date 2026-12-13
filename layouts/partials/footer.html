@@ -1,14 +1,14 @@
-{{- /* The site footer: what the site is, where its sections are, where else the work lives, and the script.
-     The two markers around the mail link keep Cloudflare from rewriting the address; a Go template drops HTML
-     comments, so they are passed through as strings. */ -}}
+{{- /* The site footer, the shell of ilang.ai v5: what the site is, where its sections are, where else the work lives,
+     the mark on the gold dust, and the scripts. The two markers around the mail link keep Cloudflare from rewriting
+     the address; a Go template drops HTML comments, so they are passed through as strings. */ -}}
 {{- if not (.Param "hideFooter") }}
 {{- $label := site.Params.label.text | default site.Title }}
 {{- $names := dict "email" "Email" "github" "GitHub" "reddit" "Reddit" "orcid" "ORCID" }}
-<footer class="footer">
-  <div class="wrap">
+<footer class="foot">
+  <div class="foot-in">
     <div class="footer-grid">
       <div class="f-about">
-        <p class="f-brand">{{ with site.Params.label.icon }}<img src="{{ . | absURL }}" alt="" width="30" height="30">{{ end }} {{ $label }}</p>
+        <p class="f-brand"><img src="https://ilang.ai/ilang-logo.svg" alt="" width="26" height="26"> {{ $label }}</p>
         {{- with site.Params.description }}
         <p class="footer-about">{{ . }}</p>
         {{- end }}
@@ -37,6 +37,10 @@
         </ul>
       </div>
     </div>
+    <div class="foot-mark" aria-hidden="true">
+      <canvas data-shader data-colors="--paper,--gold-wash,--gold-light,--mark" data-sweep="0" class="foot-shader"></canvas>
+      <span class="foot-word">Research</span>
+    </div>
     <div class="footer-bottom">
       {{- if not site.Params.footer.hideCopyright }}
       {{- if site.Copyright }}
@@ -60,3 +64,4 @@
 
 {{- $js := resources.Get "js/site.js" | fingerprint }}
 <script src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}" crossorigin="anonymous" defer></script>
+<script src="{{ "js/shader.js" | absURL }}?v=5.0.0" defer></script>

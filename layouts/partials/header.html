@@ -1,21 +1,22 @@
-{{- /* The site header: the mark, the sections from the main menu, the parent site, the paper/ink switch and, on
-     small screens, the menu button. The script in assets/js/site.js drives the switch and the menu. */ -}}
+{{- /* The site header, the shell of ilang.ai v5: the mark, the sections from the main menu, the parent site, the
+     one thing to do on this site, and on small screens the menu button. assets/js/site.js drives the menu and the copy. */ -}}
 {{- $label := site.Params.label.text | default site.Title }}
 {{- $current := . }}
 <header class="nav" id="nav">
-  <a href="{{ "" | absLangURL }}" class="brand" accesskey="h" aria-label="{{ $label }}, home">
-    {{- with site.Params.label.icon }}<img src="{{ . | absURL }}" alt="" width="30" height="30">{{ end -}}
-    <span>{{ $label }}</span></a>
-  <nav class="nav-links" id="navLinks" aria-label="Main">
-    {{- range $i, $m := site.Menus.main }}
-    {{- $rel := (cond (strings.HasSuffix .URL "/") .URL (printf "%s/" .URL)) | relLangURL }}
-    {{- $here := strings.HasPrefix $current.RelPermalink $rel }}
-    <a href="{{ .URL | absLangURL }}"{{ if $here }} class="at" aria-current="{{ if eq $current.RelPermalink $rel }}page{{ else }}true{{ end }}"{{ end }} style="--i:{{ $i }}">{{ .Name }}</a>
-    {{- end }}
-    <span class="sep" aria-hidden="true"></span>
-    <a href="https://ilang.ai" style="--i:{{ len site.Menus.main }}">ilang.ai <span class="ext" aria-hidden="true">↗</span></a>
-  </nav>
-  <button type="button" class="theme" id="theme" role="switch" aria-checked="false" aria-label="Ink theme"><span class="t-paper" aria-hidden="true"></span><span class="t-ink" aria-hidden="true"></span></button>
-  <button type="button" class="nav-toggle" id="navToggle" aria-label="Menu" aria-expanded="false" aria-controls="navLinks"><i></i><i></i></button>
-  <span class="progress" id="progress" aria-hidden="true"></span>
+  <div class="nav-in">
+    <a href="{{ "" | absLangURL }}" class="brand" accesskey="h" aria-label="{{ $label }}, home"><img src="https://ilang.ai/ilang-logo.svg" alt="" width="26" height="26"><span>{{ $label }}</span></a>
+    <nav class="nav-links" id="navLinks" aria-label="Main">
+      {{- range $i, $m := site.Menus.main }}
+      {{- $rel := (cond (strings.HasSuffix .URL "/") .URL (printf "%s/" .URL)) | relLangURL }}
+      {{- $here := strings.HasPrefix $current.RelPermalink $rel }}
+      <a href="{{ .URL | absLangURL }}"{{ if $here }} class="at" aria-current="{{ if eq $current.RelPermalink $rel }}page{{ else }}true{{ end }}"{{ end }} style="--i:{{ $i }}">{{ .Name }}</a>
+      {{- end }}
+      <a href="https://ilang.ai" style="--i:{{ len site.Menus.main }}">ilang.ai <span class="ext" aria-hidden="true">↗</span></a>
+    </nav>
+    <div class="nav-cta copy-wrap">
+      <button type="button" class="cta" data-copy-ilang><span class="lbl"><span class="go">Copy latest iLang</span><span class="ok" aria-hidden="true">Copied</span></span></button>
+      <p class="copy-status vh" data-copy-status aria-live="polite"></p>
+    </div>
+    <button type="button" class="nav-toggle" id="navToggle" aria-label="Menu" aria-expanded="false" aria-controls="navLinks"><i></i><i></i></button>
+  </div>
 </header>

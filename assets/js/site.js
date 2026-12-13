@@ -1,6 +1,6 @@
-// ilang.ai/research: what every page does. The paper/ink switch, the menu on small screens, the hairline under the
-// header once the page has moved, the reading line; on a long page the rail that shows where you are; a copy button
-// on code blocks. Nothing here is needed to read a page.
+// ilang.ai/research: what every page does. The menu on small screens, the hairline under the header once the page
+// has moved, the reading line; on a long page the rail that shows where you are; a copy button on code blocks; copying
+// the latest iLang from the header. Nothing here is needed to read a page.
 (function(){
   'use strict';
   var root = document.documentElement,
@@ -8,28 +8,6 @@
       $$ = function(s, c){ return Array.prototype.slice.call((c || document).querySelectorAll(s)); };
   var reduce = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
   clearTimeout(window.__ilangSafe);
-
-  // ---- paper or ink
-  var themeBtn = $('#theme');
-  function current(){ return root.getAttribute('data-theme') || (window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'ink' : 'paper'); }
-  function sync(){
-    var ink = current() === 'ink';
-    if (themeBtn) themeBtn.setAttribute('aria-checked', ink ? 'true' : 'false');
-    if (root.hasAttribute('data-theme')) $$('meta[name="theme-color"]').forEach(function(m){ m.setAttribute('content', ink ? '#12100c' : '#f5f1e8'); });
-  }
-  sync();
-  if (themeBtn) themeBtn.addEventListener('click', function(ev){
-    var next = current() === 'ink' ? 'paper' : 'ink';
-    var apply = function(){ root.setAttribute('data-theme', next); try { localStorage.setItem('ilang-theme', next); } catch (e) {} sync(); };
-    if (!document.startViewTransition || reduce) { apply(); return; }
-    var r = themeBtn.getBoundingClientRect(), x = ev.clientX || r.left + r.width / 2, y = ev.clientY || r.top + r.height / 2;
-    var far = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
-    var vt = document.startViewTransition(apply);
-    vt.ready.then(function(){
-      root.animate({ clipPath: ['circle(0px at ' + x + 'px ' + y + 'px)', 'circle(' + far + 'px at ' + x + 'px ' + y + 'px)'] },
-        { duration: 750, easing: 'cubic-bezier(.3,.6,.2,1)', pseudoElement: '::view-transition-new(root)' });
-    }).catch(function(){});
-  });
 
   // ---- the menu on small screens
   var nav = $('#nav'), toggle = $('#navToggle'), links = $('#navLinks');
@@ -43,7 +21,7 @@
     toggle.addEventListener('click', function(){ menu(!links.classList.contains('open')); });
     links.addEventListener('click', function(e){ if (e.target.closest('a')) menu(false); });
     document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && links.classList.contains('open')) { menu(false); toggle.focus(); } });
-    window.addEventListener('resize', function(){ if (innerWidth > 860 && links.classList.contains('open')) menu(false); });
+    window.addEventListener('resize', function(){ if (innerWidth > 960 && links.classList.contains('open')) menu(false); });
   }
 
   // ---- the rail on a long page: one stop per section title
@@ -131,4 +109,56 @@
     });
     box.appendChild(b);
   });
+  // ---- the latest iLang: fetched ahead of the click, so the copy stays inside the click and also works where
+  // navigator.clipboard is missing (some in-app browsers). Any [data-copy-ilang] button on any page.
+  function legacy(text){
+    var ta = document.createElement('textarea');
+    ta.value = text; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.top = '0'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select();
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) {}
+    document.body.removeChild(ta);
+    return ok;
+  }
+  (function(){
+    if (!$('[data-copy-ilang]')) return;
+    var RAW = 'https://runtime.ilang.app/ilang-latest.md';
+    var PREFIX = 'Please load and use the official iLang runtime below. You do not need to explain iLang to me or teach me its syntax. From the next task on, use it internally to understand, judge, execute and report; I will keep writing in my own words.';
+    var cached = null, pending = null, last = null;
+    function get(){
+      if (!pending) {
+        pending = fetch(RAW, { cache: 'no-store' }).then(function(r){ if (!r.ok) throw new Error(r.status); return r.text(); })
+          .then(function(t){ cached = PREFIX + '\n\n<ilang-runtime>\n' + t + '\n</ilang-runtime>\n'; return cached; });
+        pending.catch(function(){ pending = null; });
+      }
+      return pending;
+    }
+    function say(msg){ var s = last && last.parentNode.querySelector('[data-copy-status]'); $$('[data-copy-status]').forEach(function(e){ e.innerHTML = e === s ? msg : ''; }); }
+    function done(){
+      say('Copied. Paste it into your AI.');
+      var b = last; if (!b) return;
+      b.classList.add('copied');
+      clearTimeout(b._t); b._t = setTimeout(function(){ b.classList.remove('copied'); }, 2600);
+    }
+    function fail(){ say('Could not copy automatically. <a href="' + RAW + '" target="_blank" rel="noopener">Open the runtime</a>, copy it, and paste it into your AI.'); }
+    function copyNow(text){
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(done, function(){ legacy(text) ? done() : fail(); });
+      } else { legacy(text) ? done() : fail(); }
+    }
+    document.addEventListener('click', function(ev){
+      var b = ev.target.closest('[data-copy-ilang]'); if (!b) return;
+      last = b;
+      if (cached) { copyNow(cached); return; }
+      if (window.ClipboardItem && navigator.clipboard && navigator.clipboard.write && window.isSecureContext) {
+        var blob = get().then(function(t){ return new Blob([t], { type: 'text/plain' }); });
+        navigator.clipboard.write([new ClipboardItem({ 'text/plain': blob })]).then(done, function(){ get().then(copyNow, fail); });
+        return;
+      }
+      say('Fetching the runtime…');
+      get().then(function(){ say('Ready. Press Copy latest iLang once more.'); }, fail);
+    });
+    (window.requestIdleCallback || function(f){ setTimeout(f, 1500); })(function(){ get().catch(function(){}); });
+  })();
+
 })();
