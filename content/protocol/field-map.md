@@ -14,7 +14,7 @@ schemaAuthor:
   name: "iLang Inc."
   url: "https://ilang.ai"
 schemaId: "https://ilang.ai/research/protocol/field-map/#article"
-doi: "10.5281/zenodo.25202311"
+doi: "10.5281/zenodo.25204849"
 aboutId: "https://ilang.ai/research/protocol/field-map/#term-set"
 citationDois:
   - "10.1145/3571730"
@@ -48,7 +48,7 @@ citation_pdf: "/protocol/field-map/field-map.pdf"
 citation_author: "Zhu, Long Quan"
 citation_date: "2026/12/14"
 citation_institution: "iLang Inc."
-citation_doi: "10.5281/zenodo.25202311"
+citation_doi: "10.5281/zenodo.25204849"
 definedTerms:
   - termCode: "hallucination"
     name: "Hallucination"
@@ -624,7 +624,7 @@ definedTerms:
 
 This document is not normative. It adds nothing to the canon: no declaration, no dimension, no constant, no module. It takes each term as the papers that define it use it, names the construct in the canon that meets the same ground, and states the relation between the two. The relation is always one of three: **same**, the two name one thing; **narrower**, the canon's construct covers a part of the field's; or **same failure, different fix**, the two see one failure and answer it in different places. One entry, the last, names a **different layer**. Every entry ends with what it does not claim.
 
-The canon read here is [ilang-ai/ilang-spec](https://github.com/ilang-ai/ilang-spec) at [5.2.3](https://doi.org/10.5281/zenodo.25068440) (concept DOI [10.5281/zenodo.21821452](https://doi.org/10.5281/zenodo.21821452)). Where a construct entered at an earlier version, that version's DOI is given, so the date of each construct can be read from the record. This page is also served as [PDF](/protocol/field-map/field-map.pdf) and as [Markdown](/protocol/field-map/index.md).
+The canon read here is [ilang-ai/ilang-spec](https://github.com/ilang-ai/ilang-spec) at [5.2.3](https://doi.org/10.5281/zenodo.25068440) (concept DOI [10.5281/zenodo.21821452](https://doi.org/10.5281/zenodo.21821452)). Where a construct entered at an earlier version, that version's DOI is given, so the date of each construct can be read from the record. This page is also served as [PDF](/protocol/field-map/field-map.pdf) and as [Markdown](/protocol/field-map/index.md); the PDF is archived as a technical report, DOI [10.5281/zenodo.25204849](https://doi.org/10.5281/zenodo.25204849).
 
 ## Summary matrix {#summary-matrix}
 
