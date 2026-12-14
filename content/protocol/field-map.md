@@ -44,7 +44,7 @@ citationDois:
   - "10.5281/zenodo.24991806"
   - "10.5281/zenodo.24973434"
   - "10.5281/zenodo.24651196"
-citation_pdf: "/protocol/field-map/field-map.pdf"
+citation_pdf: "protocol/field-map/field-map.pdf"
 citation_author: "Zhu, Long Quan"
 citation_date: "2026/12/14"
 citation_institution: "iLang Inc."
@@ -757,7 +757,7 @@ The canon read here is [ilang-ai/ilang-spec](https://github.com/ilang-ai/ilang-s
 
 **Relation: narrower.** The off-switch game is about a policy's incentive to accept correction. The canon does not shape incentives; it fixes the stop and the deferral in code outside the policy. The agent can be stopped by a boundary and corrected by its principal, which is the behaviour corrigibility asks for, obtained without the uncertainty the game relies on.
 
-**Not claimed.** That a barrier in code prevents a policy from misreporting sov. The barrier reads the model's perception; a model that perceives a matched boundary as unmatched passes the gate, and conformance is the only measure of how often it does.
+**Not claimed.** That a barrier in code stops a policy from misreporting sov. The barrier reads the model's perception; a model that perceives a matched boundary as unmatched passes the gate, and conformance is the only measure of how often it does.
 
 ## Where the layers sit: training constitution, model policy, instruction file, and runtime check
 

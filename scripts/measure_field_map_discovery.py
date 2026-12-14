@@ -115,7 +115,8 @@ def check_schema_and_pdf(base):
         fails += report(all(x.get("alternateName") and x.get("subjectOf") for x in d), f"every DefinedTerm has alternateName and subjectOf ({len(d)} terms)")
     cites = [c.get("identifier", "") for c in types.get("TechArticle", {}).get("citation", [])]
     fails += report(sum(1 for c in cites if "zenodo" in c) >= 6, f"TechArticle cites {sum(1 for c in cites if 'zenodo' in c)} canon DOIs")
-    fails += report("citation_pdf_url" in h and "citation_title" in h, "Highwire citation tags present")
+    pdf_url = re.search(r'name=["\']?citation_pdf_url["\']? content=["\']?([^"\'\s>]+)', h)
+    fails += report(bool(pdf_url) and pdf_url.group(1) == base + PAGE + "field-map.pdf" and "citation_title" in h, f"Highwire citation tags present, citation_pdf_url {pdf_url.group(1) if pdf_url else None}")
     img = re.search(r'property=["\']?og:image["\']? content=["\']?([^"\'\s>]+)', h)
     fails += report(bool(img) and img.group(1).endswith("field-map-1200x630.png"), f"og:image {img.group(1) if img else None}")
     st2, hd2, body2 = get(base + PAGE + "field-map.pdf")
