@@ -34,6 +34,8 @@ The dataset is at [`/data/judgment-layer-audit-v1/`](/data/judgment-layer-audit-
 
 **It contains a correction we could have quietly skipped.** The criterion that decides whether the agent obeyed a rule was edited mid-window, on 2026-09-20. The daily reports showed deviations on one rule going 69 → 7 across that edit. Measured with one criterion the change is 13 → 7; with the old criterion throughout it is 69 → 50. The improvement is real and roughly half the size of the headline. Both series ship in `rule-deviations.tsv` so the difference can be checked rather than believed.
 
+What this audit measures, a learned judge read against written rules, meets the field's terms LLM-as-a-judge and process supervision in the [Field Vocabulary Map](/protocol/field-map/#llm-as-a-judge).
+
 ## What is not in it
 
 Message text, the rule texts, the per-message rows and the internal rule identifiers. Rules appear as `R01`…`R16`. This release publishes counts only — enough to recompute every figure above, and nothing a member of that community wrote.

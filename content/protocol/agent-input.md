@@ -105,6 +105,8 @@ iLang takes a different approach. It does not patch individual attack vectors. I
 
 This page is a reading of the specification, not a measurement. How closely a given model perceives the eleven dimensions is measured separately, in the [conformance results](/datasets/ilang-conformance/) and the two empirical rounds ([round 1](/datasets/v5-empirical-1/), [round 2](/datasets/v5-empirical-2/)).
 
+The terms the field uses for this failure, indirect prompt injection and the instruction hierarchy, are read against the same constructs in the [Field Vocabulary Map](/protocol/field-map/#instruction-hierarchy).
+
 ## References
 
 - OpenAI, [Self-replicating prompt injections exist](https://alignment.openai.com/misalignment-reports/self-replicating-prompt-injections-exist/), disclosed September 25, 2026

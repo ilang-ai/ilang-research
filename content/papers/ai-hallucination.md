@@ -21,6 +21,8 @@ AI hallucination is not an engineering bug — it is the epistemological ceiling
 + Mapping of Hume's epistemological framework to modern ML generalization theory
 + Identification of education systems as the upstream source of AI's inductive bias
 
+How the field's term hallucination meets DNA-2 of the canon, honesty as a subtraction with the exits open, is read in the [Field Vocabulary Map](/protocol/field-map/#hallucination).
+
 ##### Publication Status
 
 | Platform | Status | Link |

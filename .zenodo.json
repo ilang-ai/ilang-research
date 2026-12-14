@@ -1,7 +1,7 @@
 {
   "title": "iLang Research: the source of ilang.ai/research/",
-  "description": "<p>The site of iLang Research, the research division of iLang Inc., Canada, published at ilang.ai/research/. It collects the protocol papers, datasets, open-source records and archive pages behind the iLang protocol, among them the Judgment Calibration, Judgment Layer Audit, iLang Conformance Results and Judgment Learnability datasets published with the site, an index of every public repository with its Zenodo DOI, and the preprint The Missing Definition of Right (DOI 10.5281/zenodo.22882691), and, since 1.12.0, the Field Vocabulary Map, which reads the terms the field uses for the failures of language-model agents against the constructs of the iLang canon and cites the papers that define each term. Built with Hugo and the PaperMod theme and deployed on Cloudflare Pages.</p>",
-  "version": "1.12.0",
+  "description": "<p>The site of iLang Research, the research division of iLang Inc., Canada, published at ilang.ai/research/. It collects the protocol papers, datasets, open-source records and archive pages behind the iLang protocol, among them the Judgment Calibration, Judgment Layer Audit, iLang Conformance Results and Judgment Learnability datasets published with the site, an index of every public repository with its Zenodo DOI, and the preprint The Missing Definition of Right (DOI 10.5281/zenodo.22882691), and, since 1.12.0, the Field Vocabulary Map, which reads the terms the field uses for the failures of language-model agents against the constructs of the iLang canon and cites the papers that define each term; since 1.13.0 the map carries twelve terms, a summary matrix, a same-domain PDF with citation tags, and every page of the site is also served as Markdown at its index.md. Built with Hugo and the PaperMod theme and deployed on Cloudflare Pages.</p>",
+  "version": "1.13.0",
   "upload_type": "software",
   "license": "MIT",
   "access_right": "open",
@@ -170,6 +170,32 @@
       "relation": "cites",
       "resource_type": "publication-technicalnote",
       "scheme": "doi"
+    },
+    {
+      "identifier": "10.48550/arXiv.2302.12173",
+      "relation": "cites",
+      "resource_type": "publication-article",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.48550/arXiv.2404.13208",
+      "relation": "cites",
+      "resource_type": "publication-article",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.48550/arXiv.1611.08219",
+      "relation": "cites",
+      "resource_type": "publication-article",
+      "scheme": "doi"
+    }
+  ],
+  "contributors": [
+    {
+      "name": "Zhu, Long Quan",
+      "type": "Researcher",
+      "affiliation": "iLang Inc.",
+      "orcid": "0009-0004-4540-8082"
     }
   ]
 }

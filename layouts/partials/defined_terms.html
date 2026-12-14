@@ -1,18 +1,24 @@
-{{- /* A page whose front matter lists definedTerms is also a schema.org DefinedTermSet (2026-12-14): one DefinedTerm per entry, sameAs for a
-       Wikidata item where one exists, and every term's citations as ScholarlyArticle entries with their DOI. Opt-in; a page without the list emits nothing. */ -}}
+{{- /* A page whose front matter lists definedTerms is also a schema.org DefinedTermSet (2026-12-14; graph closed 2026-12-15): the set has its own
+       fragment @id, one DefinedTerm per entry with alternateName, sameAs for a Wikidata item where one exists, and subjectOf pointing at the papers that
+       define the term and the canon versions it is read against; every cited paper is a ScholarlyArticle with its DOI and authors. Opt-in; a page without the list emits nothing. */ -}}
 {{- with .Params.definedTerms }}
 {{- $page := $ -}}
+{{- $setId := printf "%s#term-set" $page.Permalink -}}
 {{- $terms := slice -}}
 {{- $cites := slice -}}
 {{- range . -}}
-  {{- $t := dict "@type" "DefinedTerm" "name" .name "termCode" .termCode "description" .description "url" (printf "%s#%s" $page.Permalink .termCode) "inDefinedTermSet" $page.Permalink -}}
+  {{- $subjects := slice -}}
+  {{- range .citations }}{{ $subjects = $subjects | append (dict "@type" "ScholarlyArticle" "@id" (printf "https://doi.org/%s" .doi)) }}{{ end -}}
+  {{- range .canonDois }}{{ $subjects = $subjects | append (dict "@type" "TechArticle" "@id" (printf "https://doi.org/%s" .)) }}{{ end -}}
+  {{- $t := dict "@type" "DefinedTerm" "@id" (printf "%s#%s" $page.Permalink .termCode) "name" .name "termCode" .termCode "description" .description "url" (printf "%s#%s" $page.Permalink .termCode) "inDefinedTermSet" $setId "subjectOf" $subjects -}}
+  {{- with .alternateName }}{{ $t = merge $t (dict "alternateName" .) }}{{ end -}}
   {{- with .sameAs }}{{ $t = merge $t (dict "sameAs" .) }}{{ end -}}
   {{- $terms = $terms | append $t -}}
   {{- range .citations -}}
     {{- $authors := slice -}}
     {{- range .authors }}{{ $authors = $authors | append (dict "@type" "Person" "name" .) }}{{ end -}}
-    {{- $cites = $cites | append (dict "@type" "ScholarlyArticle" "name" .name "headline" .name "author" $authors "identifier" (printf "https://doi.org/%s" .doi) "url" .url "datePublished" (printf "%sT00:00:00+00:00" .datePublished)) -}}
+    {{- $cites = $cites | append (dict "@type" "ScholarlyArticle" "@id" (printf "https://doi.org/%s" .doi) "name" .name "headline" .name "author" $authors "identifier" (printf "https://doi.org/%s" .doi) "url" .url "datePublished" (printf "%sT00:00:00+00:00" .datePublished)) -}}
   {{- end -}}
 {{- end }}
-<script type="application/ld+json">{{ (dict "@context" "https://schema.org" "@type" "DefinedTermSet" "@id" $page.Permalink "name" $page.Title "url" $page.Permalink "description" $page.Description "inLanguage" "en" "datePublished" ($page.Date.Format "2006-01-02T15:04:05-07:00") "author" (dict "@type" "Organization" "name" "iLang Inc." "url" "https://ilang.ai") "hasDefinedTerm" $terms "citation" $cites) | jsonify | safeJS }}</script>
+<script type="application/ld+json">{{ (dict "@context" "https://schema.org" "@type" "DefinedTermSet" "@id" $setId "name" $page.Title "url" $page.Permalink "description" $page.Description "inLanguage" "en" "datePublished" ($page.Date.Format "2006-01-02T15:04:05-07:00") "author" (dict "@type" "Organization" "name" "iLang Inc." "url" "https://ilang.ai") "hasDefinedTerm" $terms "citation" $cites) | jsonify | safeJS }}</script>
 {{- end }}

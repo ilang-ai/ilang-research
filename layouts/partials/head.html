@@ -15,7 +15,7 @@
   {{- if eq .Kind "404" -}}
     404: Page not found | {{ .Site.Title }}
   {{- else if and (not .IsHome) .Title -}}
-    {{ .Title }} | {{ .Site.Title }}
+    {{ .Params.htmlTitle | default .Title }} | {{ .Site.Title }}
   {{- else -}}
     {{ .Site.Title }}
   {{- end -}}
@@ -79,6 +79,7 @@
 {{- partial "templates/twitter_cards.html" . }}
 {{- partial "templates/schema_json.html" . }}
 {{- partial "defined_terms.html" . }}
+{{- partial "citation_meta.html" . }}
 
 {{ if and (hugo.IsProduction) (.Site.Params.googleAnalyticsID) }}
 {{- partial "analytics.html" . }}

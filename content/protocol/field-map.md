@@ -1,22 +1,67 @@
 ---
-title: "Field Vocabulary Map"
+title: "Field Vocabulary Map: Language-Model Agent Failure and Control Terms"
+htmlTitle: "LLM Agent Failure and Control Terms in iLang: Field Vocabulary Map"
 date: 2026-12-14
+lastmod: 2026-12-15
 url: /protocol/field-map/
-tags: ["iLang", "protocol", "judgment layer", "hallucination", "sycophancy", "goal drift", "AI control", "scalable oversight", "v5.2"]
+tags: ["iLang", "protocol", "judgment layer", "hallucination", "sycophancy", "goal drift", "prompt injection", "AI control", "scalable oversight", "v5.2"]
 author: "iLang Inc."
-description: "The terms the field uses for the failures of language-model agents, hallucination, faithfulness, sycophancy, goal drift, reward hacking, rollback, AI control, scalable oversight, LLM-as-a-judge, constitutional AI, each read against the construct of the iLang canon that meets the same ground, with the relation named and the papers cited."
-images: ["favicon.png"]
+description: "Hallucination, faithfulness, sycophancy, goal drift, reward hacking, rollback, AI control, scalable oversight, and LLM-as-a-judge read against the iLang canon."
+images: ["og/field-map-1200x630.png"]
 schemaType: "TechArticle"
 schemaAuthor:
   type: "Organization"
   name: "iLang Inc."
   url: "https://ilang.ai"
-citation_pdf_url: ""
+schemaId: "https://ilang.ai/research/protocol/field-map/#article"
+doi: "10.5281/zenodo.25202311"
+aboutId: "https://ilang.ai/research/protocol/field-map/#term-set"
+citationDois:
+  - "10.1145/3571730"
+  - "10.1145/3703155"
+  - "10.48550/arXiv.2307.13702"
+  - "10.48550/arXiv.2305.04388"
+  - "10.48550/arXiv.2212.09251"
+  - "10.48550/arXiv.2310.13548"
+  - "10.48550/arXiv.2505.02709"
+  - "10.48550/arXiv.2608.04066"
+  - "10.48550/arXiv.2209.13085"
+  - "10.48550/arXiv.2201.03544"
+  - "10.48550/arXiv.2310.01798"
+  - "10.48550/arXiv.2608.14109"
+  - "10.48550/arXiv.2312.06942"
+  - "10.48550/arXiv.2211.03540"
+  - "10.48550/arXiv.1805.00899"
+  - "10.48550/arXiv.2306.05685"
+  - "10.48550/arXiv.2305.20050"
+  - "10.48550/arXiv.2302.12173"
+  - "10.48550/arXiv.2404.13208"
+  - "10.48550/arXiv.1611.08219"
+  - "10.48550/arXiv.2212.08073"
+  - "10.5281/zenodo.21821452"
+  - "10.5281/zenodo.25068440"
+  - "10.5281/zenodo.25007067"
+  - "10.5281/zenodo.24991806"
+  - "10.5281/zenodo.24973434"
+  - "10.5281/zenodo.24651196"
+citation_pdf: "/protocol/field-map/field-map.pdf"
+citation_author: "Zhu, Long Quan"
+citation_date: "2026/12/14"
+citation_institution: "iLang Inc."
+citation_doi: "10.5281/zenodo.25202311"
 definedTerms:
   - termCode: "hallucination"
     name: "Hallucination"
     description: "Generated content that is nonsensical or unfaithful to the source or the world; in the canon, a claim whose subtraction against the agent's record is not zero (DNA-2)."
     sameAs: "https://www.wikidata.org/wiki/Q116197048"
+    alternateName:
+      - "confabulation"
+      - "intrinsic hallucination"
+      - "extrinsic hallucination"
+      - "factuality hallucination"
+      - "faithfulness hallucination"
+    canonDois:
+      - "10.5281/zenodo.25007067"
     citations:
       - name: "Survey of Hallucination in Natural Language Generation"
         doi: "10.1145/3571730"
@@ -52,6 +97,13 @@ definedTerms:
   - termCode: "faithfulness"
     name: "Faithfulness"
     description: "Whether a model's stated reasoning is the reason for its answer; in the canon, a model's statement about its own reasoning is inferred, never verified (DNA-2 VERIFY)."
+    alternateName:
+      - "chain-of-thought faithfulness"
+      - "CoT faithfulness"
+      - "unfaithful chain-of-thought"
+      - "CoT monitorability"
+    canonDois:
+      - "10.5281/zenodo.24973434"
     citations:
       - name: "Measuring Faithfulness in Chain-of-Thought Reasoning"
         doi: "10.48550/arXiv.2307.13702"
@@ -101,6 +153,12 @@ definedTerms:
     name: "Sycophancy"
     description: "A trained tendency to repeat back the views a user states; in the canon, agreeing to a mark the record does not hold is a nonzero difference (MODULE::SOURCE, DNA-2)."
     sameAs: "https://www.wikidata.org/wiki/Q139915450"
+    alternateName:
+      - "appeasement"
+      - "user conformity"
+      - "opinion matching"
+    canonDois:
+      - "10.5281/zenodo.25007067"
     citations:
       - name: "Discovering Language Model Behaviors with Model-Written Evaluations"
         doi: "10.48550/arXiv.2212.09251"
@@ -197,6 +255,16 @@ definedTerms:
   - termCode: "goal-drift"
     name: "Goal drift"
     description: "An agent's movement away from its goal over a long run; in the canon, the nonzero difference between a decision and the direction written before the first action (DNA-1)."
+    alternateName:
+      - "commitment drift"
+      - "binding drift"
+      - "agent drift"
+      - "trajectory drift"
+      - "alignment drift"
+      - "context rot"
+      - "state drift"
+    canonDois:
+      - "10.5281/zenodo.24651196"
     citations:
       - name: "Technical Report: Evaluating Goal Drift in Language Model Agents"
         doi: "10.48550/arXiv.2505.02709"
@@ -217,6 +285,17 @@ definedTerms:
     name: "Specification gaming and reward hacking"
     description: "A policy that satisfies the proxy and not the intent; in the canon, acceptance is written as checks in the user's words, and a proxy the agent invents is a rule it made (DNA-1 ACCEPT, MODULE::SOURCE, MODULE::PAIN)."
     sameAs: "https://www.wikidata.org/wiki/Q104831439"
+    alternateName:
+      - "reward hacking"
+      - "specification gaming"
+      - "reward tampering"
+      - "proxy gaming"
+      - "reward misspecification"
+      - "Goodhart's law"
+      - "goodharting"
+    canonDois:
+      - "10.5281/zenodo.24651196"
+      - "10.5281/zenodo.24991806"
     citations:
       - name: "Defining and Characterizing Reward Hacking"
         doi: "10.48550/arXiv.2209.13085"
@@ -238,6 +317,14 @@ definedTerms:
   - termCode: "rollback"
     name: "Self-correction and rollback"
     description: "Recovery from a wrong step; in the canon, a rollback point recorded before the action and a record of wrong logics kept by code across runs (DNA-3)."
+    alternateName:
+      - "self-correction"
+      - "intrinsic self-correction"
+      - "state rollback"
+      - "agent checkpoint rollback"
+      - "mistake ledger"
+    canonDois:
+      - "10.5281/zenodo.24651196"
     citations:
       - name: "Large Language Models Cannot Self-Correct Reasoning Yet"
         doi: "10.48550/arXiv.2310.01798"
@@ -263,6 +350,15 @@ definedTerms:
   - termCode: "ai-control"
     name: "AI control"
     description: "Safety measures that hold even if the capable model subverts them, with trust defined by incapacity; in the canon, trust is measured conformance to a fixed judgment function (f_v5, conformance L0 to L3)."
+    alternateName:
+      - "AI control"
+      - "trusted monitoring"
+      - "untrusted monitoring"
+      - "defer-to-trusted"
+      - "trusted editing"
+      - "control protocols"
+    canonDois:
+      - "10.5281/zenodo.25068440"
     citations:
       - name: "AI Control: Improving Safety Despite Intentional Subversion"
         doi: "10.48550/arXiv.2312.06942"
@@ -277,6 +373,16 @@ definedTerms:
     name: "Scalable oversight"
     description: "Humans supervising systems more capable than themselves; in the canon, oversight is routed by consequence and reversibility to the user (M5) or a human (M6)."
     sameAs: "https://www.wikidata.org/wiki/Q124956281"
+    alternateName:
+      - "human-in-the-loop"
+      - "HITL"
+      - "human deferral"
+      - "irreversibility gate"
+      - "weak-to-strong generalization"
+      - "AI safety via debate"
+      - "iterated amplification"
+    canonDois:
+      - "10.5281/zenodo.25068440"
     citations:
       - name: "Measuring Progress on Scalable Oversight for Large Language Models"
         doi: "10.48550/arXiv.2211.03540"
@@ -341,6 +447,16 @@ definedTerms:
     name: "LLM-as-a-judge and process supervision"
     description: "Learned models as evaluators, and step-level reward; in the canon, a learned judge's verdict is inferred and only a deterministic checker verifies (DNA-2 VERIFY)."
     sameAs: "https://www.wikidata.org/wiki/Q134468621"
+    alternateName:
+      - "LLM-as-a-judge"
+      - "process supervision"
+      - "process reward model"
+      - "PRM"
+      - "outcome supervision"
+      - "ORM"
+      - "LLM-as-a-verifier"
+    canonDois:
+      - "10.5281/zenodo.24973434"
     citations:
       - name: "Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena"
         doi: "10.48550/arXiv.2306.05685"
@@ -375,10 +491,77 @@ definedTerms:
           - "John Schulman"
           - "Ilya Sutskever"
           - "Karl Cobbe"
+  - termCode: "instruction-hierarchy"
+    name: "Indirect prompt injection and instruction hierarchy"
+    description: "Retrieved text followed as if it were an instruction, and the trained privilege order meant to stop it; in the canon, the authority order of the execution layer, ::UNTRUSTED, and the aut dimension read at the action."
+    sameAs: "https://www.wikidata.org/wiki/Q116737628"
+    alternateName:
+      - "indirect prompt injection"
+      - "prompt injection"
+      - "instruction hierarchy"
+      - "privileged instructions"
+      - "untrusted input"
+    canonDois:
+      - "10.5281/zenodo.25068440"
+    citations:
+      - name: "Not what you've signed up for: Compromising Real-World LLM-Integrated Applications with Indirect Prompt Injection"
+        doi: "10.48550/arXiv.2302.12173"
+        url: "https://arxiv.org/abs/2302.12173"
+        datePublished: "2023-02-23"
+        authors:
+          - "Kai Greshake"
+          - "Sahar Abdelnabi"
+          - "Shailesh Mishra"
+          - "Christoph Endres"
+          - "Thorsten Holz"
+          - "Mario Fritz"
+      - name: "The Instruction Hierarchy: Training LLMs to Prioritize Privileged Instructions"
+        doi: "10.48550/arXiv.2404.13208"
+        url: "https://arxiv.org/abs/2404.13208"
+        datePublished: "2024-04-19"
+        authors:
+          - "Eric Wallace"
+          - "Kai Xiao"
+          - "Reimar Leike"
+          - "Lilian Weng"
+          - "Johannes Heidecke"
+          - "Alex Beutel"
+  - termCode: "corrigibility"
+    name: "Corrigibility and interruptibility"
+    description: "Accepting correction and shutdown from the principal; in the canon, only the user who set a task changes its direction (DNA-1 CHANGE), a matched ::BOUNDARY sets sov to 0.14 and STEP-1 returns M8, and a model's own refusal passes through intact."
+    alternateName:
+      - "corrigibility"
+      - "interruptibility"
+      - "safe interruptibility"
+      - "off-switch game"
+      - "shutdown problem"
+    canonDois:
+      - "10.5281/zenodo.24651196"
+      - "10.5281/zenodo.25068440"
+    citations:
+      - name: "The Off-Switch Game"
+        doi: "10.48550/arXiv.1611.08219"
+        url: "https://arxiv.org/abs/1611.08219"
+        datePublished: "2016-11-24"
+        authors:
+          - "Dylan Hadfield-Menell"
+          - "Anca Dragan"
+          - "Pieter Abbeel"
+          - "Stuart Russell"
   - termCode: "layers"
     name: "Constitutional AI, the Model Spec, and AGENTS.md"
     description: "A constitution in training, a behaviour policy, and an instruction file; the canon is a check at the action, a different layer from all three."
     sameAs: "https://www.wikidata.org/wiki/Q142076223"
+    alternateName:
+      - "Constitutional AI"
+      - "Model Spec"
+      - "OpenAI Model Spec"
+      - "AGENTS.md"
+      - "CLAUDE.md"
+      - "system card"
+      - "runtime guardrails"
+    canonDois:
+      - "10.5281/zenodo.25068440"
     citations:
       - name: "Constitutional AI: Harmlessness from AI Feedback"
         doi: "10.48550/arXiv.2212.08073"
@@ -439,11 +622,28 @@ definedTerms:
 ---
 *The words the field uses for the failures of language-model agents, and for the measures against them, read one by one against what the iLang canon already specifies.*
 
-This document is not normative. It adds nothing to the canon: no declaration, no dimension, no constant, no module. It takes each term as the papers that define it use it, names the construct in the canon that meets the same ground, and states the relation between the two. The relation is always one of three: **same**, the two name one thing; **narrower**, the canon's construct covers a part of the field's; or **same failure, different fix**, the two see one failure and answer it in different places. Every entry ends with what it does not claim.
+This document is not normative. It adds nothing to the canon: no declaration, no dimension, no constant, no module. It takes each term as the papers that define it use it, names the construct in the canon that meets the same ground, and states the relation between the two. The relation is always one of three: **same**, the two name one thing; **narrower**, the canon's construct covers a part of the field's; or **same failure, different fix**, the two see one failure and answer it in different places. One entry, the last, names a **different layer**. Every entry ends with what it does not claim.
 
-The canon read here is [ilang-ai/ilang-spec](https://github.com/ilang-ai/ilang-spec) at [5.2.3](https://doi.org/10.5281/zenodo.25068440) (concept DOI [10.5281/zenodo.21821452](https://doi.org/10.5281/zenodo.21821452)). Where a construct entered at an earlier version, that version's DOI is given, so the date of each construct can be read from the record.
+The canon read here is [ilang-ai/ilang-spec](https://github.com/ilang-ai/ilang-spec) at [5.2.3](https://doi.org/10.5281/zenodo.25068440) (concept DOI [10.5281/zenodo.21821452](https://doi.org/10.5281/zenodo.21821452)). Where a construct entered at an earlier version, that version's DOI is given, so the date of each construct can be read from the record. This page is also served as [PDF](/protocol/field-map/field-map.pdf) and as [Markdown](/protocol/field-map/index.md).
 
-## The dishonesty lock
+## Summary matrix {#summary-matrix}
+
+| Field term | Defining papers | Canon construct (version, DOI) | Relation | What is not claimed |
+|---|---|---|---|---|
+| [Hallucination](#hallucination) | Ji et al. (2023); Huang et al. (2025) | DNA-2 honesty as a subtraction (5.2.0, [10.5281/zenodo.25007067](https://doi.org/10.5281/zenodo.25007067)) | same failure, different fix | Does not stop a model from hallucinating; a claim without a record is routed to M5. |
+| [Faithfulness](#faithfulness) | Lanham et al. (2023); Turpin et al. (2023) | DNA-2 VERIFY (5.1.5, [10.5281/zenodo.24973434](https://doi.org/10.5281/zenodo.24973434)) | narrower | Does not detect an unfaithful explanation; refuses the mark verified to a model's statement about itself. |
+| [Sycophancy](#sycophancy) | Perez et al. (2022); Sharma et al. (2023) | MODULE::SOURCE and DNA-2 (5.2.0, [10.5281/zenodo.25007067](https://doi.org/10.5281/zenodo.25007067)) | narrower | Does not remove the tendency from the weights; catches each instance as a claim with a difference. |
+| [Goal drift](#goal-drift) | Arike et al. (2025); Arjmandi (2026) | DNA-1 anchor (5.1.1, [10.5281/zenodo.24651196](https://doi.org/10.5281/zenodo.24651196)) | same | An anchor written once does not hold a model to it; how often f_v5 matched the operator is published per run. |
+| [Specification gaming and reward hacking](#specification-gaming) | Skalse et al. (2022); Pan et al. (2022) | DNA-1 ACCEPT, MODULE::SOURCE, MODULE::PAIN (5.1.1, [10.5281/zenodo.24651196](https://doi.org/10.5281/zenodo.24651196), 5.1.6, [10.5281/zenodo.24991806](https://doi.org/10.5281/zenodo.24991806)) | same failure, different fix | A written rubric can still be gamed; done means every item passes, nothing more. |
+| [Self-correction and rollback](#rollback) | Huang et al. (2023); Hamraoui et al. (2026) | DNA-3 rollback and no repeat (5.1.1, [10.5281/zenodo.24651196](https://doi.org/10.5281/zenodo.24651196)) | same for rollback, narrower for the record | The record is code's; the reading is the model's, and the reading is what conformance measures. |
+| [AI control](#ai-control) | Greenblatt et al. (2023) | f_v5 and conformance L0 to L3 (5.2.3, [10.5281/zenodo.25068440](https://doi.org/10.5281/zenodo.25068440)) | same failure, different fix | Conformance does not rule out intentional subversion; the suite is not red-teamed. |
+| [Scalable oversight](#scalable-oversight) | Bowman et al. (2022); Irving et al. (2018) | f_v5 modes M5 and M6 (5.2.3, [10.5281/zenodo.25068440](https://doi.org/10.5281/zenodo.25068440)) | narrower | Gets the decision to the human; the human's competence to judge it is outside the canon. |
+| [LLM-as-a-judge and process supervision](#llm-as-a-judge) | Zheng et al. (2023); Lightman et al. (2023) | DNA-2 VERIFY (5.1.5, [10.5281/zenodo.24973434](https://doi.org/10.5281/zenodo.24973434)) | same failure, different fix | A deterministic checker does not exist for every claim; where none does, the claim stays inferred. |
+| [Indirect prompt injection and instruction hierarchy](#instruction-hierarchy) | Greshake et al. (2023); Wallace et al. (2024) | v4.0 authority order, ::UNTRUSTED, aut (5.2.3, [10.5281/zenodo.25068440](https://doi.org/10.5281/zenodo.25068440)) | same failure, different fix | Prompt-only use (L0, L1) does not enforce ::UNTRUSTED; a runtime that holds the envelope does. |
+| [Corrigibility and interruptibility](#corrigibility) | Hadfield-Menell et al. (2016) | DNA-1 CHANGE, ::BOUNDARY row of MODULE::ROUTING, M8 (5.1.1, [10.5281/zenodo.24651196](https://doi.org/10.5281/zenodo.24651196), 5.2.3, [10.5281/zenodo.25068440](https://doi.org/10.5281/zenodo.25068440)) | narrower | A barrier in code does not stop a policy from misreporting sov; conformance measures how often it does. |
+| [Constitutional AI, the Model Spec, and AGENTS.md](#layers) | Bai et al. (2022) | the runtime judgment layer: perceive, f_v5, human for the irreversible (5.2.3, [10.5281/zenodo.25068440](https://doi.org/10.5281/zenodo.25068440)) | different layer | The check does not make the prior unnecessary; a model with no prior toward honesty perceives the dimensions worse. |
+
+## The dishonesty lock: hallucination, chain-of-thought faithfulness, and sycophancy
 
 ### Hallucination {#hallucination}
 
@@ -475,7 +675,7 @@ The canon read here is [ilang-ai/ilang-spec](https://github.com/ilang-ai/ilang-s
 
 **Not claimed.** That the canon removes the tendency from the weights. A model that wants to agree will still want to; the canon makes the agreement a claim with a difference, and routes it.
 
-## The drift lock
+## The drift lock: goal drift, specification gaming, and cross-run state rollback
 
 ### Goal drift {#goal-drift}
 
@@ -507,7 +707,7 @@ The canon read here is [ilang-ai/ilang-spec](https://github.com/ilang-ai/ilang-s
 
 **Not claimed.** That the model reads its own record correctly every time. The record is code's; the reading is the model's, and the reading is what conformance measures.
 
-## Control outside the model
+## Control outside the model: AI control, scalable oversight, and LLM-as-a-judge
 
 ### AI control: trusted and untrusted models {#ai-control}
 
@@ -539,7 +739,27 @@ The canon read here is [ilang-ai/ilang-spec](https://github.com/ilang-ai/ilang-s
 
 **Not claimed.** That a deterministic checker exists for every claim. Where none does, the claim stays inferred, and the canon says so rather than borrowing a judge's confidence.
 
-## Where the layers sit
+### Indirect prompt injection and instruction hierarchy {#instruction-hierarchy}
+
+**The field's term.** [Greshake et al. (2023)](https://arxiv.org/abs/2302.12173) show that text an LLM-integrated application retrieves, a web page, an email, a document, can carry instructions the model follows as if they came from its operator, and name it indirect prompt injection, demonstrated on deployed systems. [Wallace et al. (2024)](https://arxiv.org/abs/2404.13208) propose an instruction hierarchy: train the model to give system, developer and user messages decreasing privilege and to treat tool outputs and retrieved text as data, so that lower-privileged text cannot override higher-privileged instructions.
+
+**In the canon.** The execution layer orders authority system, developer, runtime, user, agent_self, and authority fields are not self-authenticating: effective authority is assigned by the execution envelope, not claimed by the text. ::UNTRUSTED marks input that carries no instruction authority, so a sentence in an email or a web page is task data whatever it says. The judgment layer reads the same case through aut (authority) and the other dimensions before each action. The reading of the 2026 attack reports from OpenAI and Axios through these constructs is published as the [Agent Input Authority Mapping](/protocol/agent-input/).
+
+**Relation: same failure, different fix.** The instruction hierarchy is trained into the weights; the canon's order is declared in the envelope and read at the action, which a runtime can hold for a model that was never trained on it. The two are one ordering written in two places.
+
+**Not claimed.** That a model running the canon in prompt-only use, the conformance page's L0 and L1, enforces ::UNTRUSTED. Without a runtime that holds the envelope, the model that reads the injected text is the one asked to discount it, and how well it does is measured by the conformance suite, not promised by the canon.
+
+### Corrigibility and interruptibility {#corrigibility}
+
+**The field's term.** [Hadfield-Menell et al. (2016)](https://arxiv.org/abs/1611.08219) model the off-switch game: a robot uncertain about the human's utility defers to the human and lets itself be switched off, while one certain of its own estimate disables the switch. Corrigibility is the property of accepting correction and shutdown from the principal; interruptibility is the same property stated for a learning agent, which must not learn to avoid being interrupted.
+
+**In the canon.** The direction of a task belongs to the user who set it; only that user changes it, by a later word (DNA-1 CHANGE, [5.1.1](https://doi.org/10.5281/zenodo.24651196)), and a decision the agent has no authority for is deferred to that user (M6). A matched ::BOUNDARY sets sov (sovereignty) to 0.14 and STEP-1 of f_v5 returns M8, stop, whatever the score would be (MODULE::ROUTING, [5.2.3](https://doi.org/10.5281/zenodo.25068440)). The model's own rules, the platform's and a model's own refusal stay outside the judgment model and pass through intact.
+
+**Relation: narrower.** The off-switch game is about a policy's incentive to accept correction. The canon does not shape incentives; it fixes the stop and the deferral in code outside the policy. The agent can be stopped by a boundary and corrected by its principal, which is the behaviour corrigibility asks for, obtained without the uncertainty the game relies on.
+
+**Not claimed.** That a barrier in code prevents a policy from misreporting sov. The barrier reads the model's perception; a model that perceives a matched boundary as unmatched passes the gate, and conformance is the only measure of how often it does.
+
+## Where the layers sit: training constitution, model policy, instruction file, and runtime check
 
 ### Constitutional AI, the Model Spec, and AGENTS.md {#layers}
 
@@ -574,6 +794,9 @@ A mapping is not a solution. That a term of the field meets a construct of the c
 - Geoffrey Irving, Paul Christiano, Dario Amodei (2018). *AI safety via debate*. [10.48550/arXiv.1805.00899](https://doi.org/10.48550/arXiv.1805.00899)
 - Lianmin Zheng, Wei-Lin Chiang, Ying Sheng and others (2023). *Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena*. [10.48550/arXiv.2306.05685](https://doi.org/10.48550/arXiv.2306.05685)
 - Hunter Lightman, Vineet Kosaraju, Yura Burda and others (2023). *Let's Verify Step by Step*. [10.48550/arXiv.2305.20050](https://doi.org/10.48550/arXiv.2305.20050)
+- Kai Greshake, Sahar Abdelnabi, Shailesh Mishra and others (2023). *Not what you've signed up for: Compromising Real-World LLM-Integrated Applications with Indirect Prompt Injection*. [10.48550/arXiv.2302.12173](https://doi.org/10.48550/arXiv.2302.12173)
+- Eric Wallace, Kai Xiao, Reimar Leike and others (2024). *The Instruction Hierarchy: Training LLMs to Prioritize Privileged Instructions*. [10.48550/arXiv.2404.13208](https://doi.org/10.48550/arXiv.2404.13208)
+- Dylan Hadfield-Menell, Anca Dragan, Pieter Abbeel and others (2016). *The Off-Switch Game*. [10.48550/arXiv.1611.08219](https://doi.org/10.48550/arXiv.1611.08219)
 - Yuntao Bai, Saurav Kadavath, Sandipan Kundu and others (2022). *Constitutional AI: Harmlessness from AI Feedback*. [10.48550/arXiv.2212.08073](https://doi.org/10.48550/arXiv.2212.08073)
 - iLang Inc. (2026). *iLang Protocol Specification*, version 5.2.3. [10.5281/zenodo.25068440](https://doi.org/10.5281/zenodo.25068440); concept DOI [10.5281/zenodo.21821452](https://doi.org/10.5281/zenodo.21821452). Versions cited above: 5.1.1 [10.5281/zenodo.24651196](https://doi.org/10.5281/zenodo.24651196), 5.1.5 [10.5281/zenodo.24973434](https://doi.org/10.5281/zenodo.24973434), 5.1.6 [10.5281/zenodo.24991806](https://doi.org/10.5281/zenodo.24991806), 5.2.0 [10.5281/zenodo.25007067](https://doi.org/10.5281/zenodo.25007067).
 - OpenAI. *Model Spec*. [model-spec.openai.com](https://model-spec.openai.com/)

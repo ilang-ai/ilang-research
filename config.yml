@@ -2,6 +2,19 @@ baseURL: "https://ilang.ai/research/"
 title: iLang Research
 theme: PaperMod
 enableInlineShortcodes: true
+# Every page is also served as Markdown at <page>/index.md (2026-12-15), the twin ilang.ai/llms.txt promises and the
+# ilang.ai middleware returns for Accept: text/markdown. Pages only; lists, taxonomies and feeds are unchanged.
+mediaTypes:
+  text/markdown:
+    suffixes: ["md"]
+outputFormats:
+  markdown:
+    mediaType: text/markdown
+    baseName: index
+    isPlainText: true
+    notAlternative: true
+outputs:
+  page: ["HTML", "markdown"]
 enableRobotsTXT: false
 pagination:
   pagerSize: 20

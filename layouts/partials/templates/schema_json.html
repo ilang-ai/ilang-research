@@ -72,6 +72,15 @@
 {
   "@context": "https://schema.org",
   "@type": {{ .Params.schemaType | default "BlogPosting" }},
+  {{- /* Four opt-in keys since 2026-12-15 (schemaId, doi, aboutId, citationDois) close the graph of a page that is also a DefinedTermSet; pages without them are unchanged. */ -}}
+  {{- with .Params.schemaId }}
+  "@id": {{ . }},{{ end }}
+  {{- with .Params.doi }}
+  "identifier": {{ printf "https://doi.org/%s" . }},{{ end }}
+  {{- with .Params.aboutId }}
+  "about": { "@id": {{ . }} },{{ end }}
+  {{- with .Params.citationDois }}
+  "citation": [{{ range $i, $d := . }}{{ if $i }}, {{ end }}{ "@type": "CreativeWork", "@id": {{ printf "https://doi.org/%s" $d }}, "identifier": {{ printf "https://doi.org/%s" $d }} }{{ end }}],{{ end }}
   "headline": {{ .Title | plainify}},
   "name": "{{ .Title | plainify }}",
   "description": {{ with .Description | plainify }}{{ . }}{{ else }}{{ .Summary | plainify  }}{{ end -}},

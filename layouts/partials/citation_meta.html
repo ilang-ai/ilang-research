@@ -1,0 +1,13 @@
+{{- /* Highwire Press citation tags for a page that serves its own PDF (2026-12-15): emitted only when front matter sets citation_pdf, so list, tag
+       and dataset pages carry none. Google Scholar reads these to index a technical report with its PDF. */ -}}
+{{- with .Params.citation_pdf }}
+<meta name="citation_title" content="{{ $.Title }}">
+<meta name="citation_author" content="{{ $.Params.citation_author | default $.Params.author }}">
+<meta name="citation_publication_date" content="{{ $.Params.citation_date | default ($.Date.Format "2006/01/02") }}">
+<meta name="citation_technical_report_institution" content="{{ $.Params.citation_institution | default "iLang Inc." }}">
+{{- with $.Params.citation_doi }}
+<meta name="citation_doi" content="{{ . }}">
+<meta name="DC.identifier" content="https://doi.org/{{ . }}">{{ end }}
+<meta name="citation_pdf_url" content="{{ . | absURL }}">
+<meta name="citation_language" content="en">
+{{- end }}
