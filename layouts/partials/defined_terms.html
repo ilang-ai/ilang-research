@@ -1,0 +1,16 @@
+{{- /* A page whose front matter lists definedTerms is also a schema.org DefinedTermSet (2026-12-14): one DefinedTerm per entry, sameAs for a
+       Wikidata item where one exists, and every term's citations as ScholarlyArticle entries with their DOI. Opt-in; a page without the list emits nothing. */ -}}
+{{- with .Params.definedTerms }}
+{{- $page := $ -}}
+{{- $terms := slice -}}
+{{- $cites := slice -}}
+{{- range . -}}
+  {{- $t := dict "@type" "DefinedTerm" "name" .name "termCode" .termCode "description" .description "url" (printf "%s#%s" $page.Permalink .termCode) "inDefinedTermSet" $page.Permalink -}}
+  {{- with .sameAs }}{{ $t = merge $t (dict "sameAs" .) }}{{ end -}}
+  {{- $terms = $terms | append $t -}}
+  {{- range .citations -}}
+    {{- $cites = $cites | append (dict "@type" "ScholarlyArticle" "name" .name "identifier" (printf "https://doi.org/%s" .doi) "url" .url "datePublished" .datePublished) -}}
+  {{- end -}}
+{{- end }}
+<script type="application/ld+json">{{ (dict "@context" "https://schema.org" "@type" "DefinedTermSet" "@id" $page.Permalink "name" $page.Title "url" $page.Permalink "description" $page.Description "inLanguage" "en" "datePublished" ($page.Date.Format "2006-01-02") "author" (dict "@type" "Organization" "name" "iLang Inc." "url" "https://ilang.ai") "hasDefinedTerm" $terms "citation" $cites) | jsonify | safeJS }}</script>
+{{- end }}

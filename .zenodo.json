@@ -1,7 +1,7 @@
 {
   "title": "iLang Research: the source of ilang.ai/research/",
-  "description": "<p>The site of iLang Research, the research division of iLang Inc., Canada, published at ilang.ai/research/. It collects the protocol papers, datasets, open-source records and archive pages behind the iLang protocol, among them the Judgment Calibration, Judgment Layer Audit, iLang Conformance Results and Judgment Learnability datasets published with the site, an index of every public repository with its Zenodo DOI, and the preprint The Missing Definition of Right (DOI 10.5281/zenodo.22882691). Built with Hugo and the PaperMod theme and deployed on Cloudflare Pages.</p>",
-  "version": "1.11.0",
+  "description": "<p>The site of iLang Research, the research division of iLang Inc., Canada, published at ilang.ai/research/. It collects the protocol papers, datasets, open-source records and archive pages behind the iLang protocol, among them the Judgment Calibration, Judgment Layer Audit, iLang Conformance Results and Judgment Learnability datasets published with the site, an index of every public repository with its Zenodo DOI, and the preprint The Missing Definition of Right (DOI 10.5281/zenodo.22882691), and, since 1.12.0, the Field Vocabulary Map, which reads the terms the field uses for the failures of language-model agents against the constructs of the iLang canon and cites the papers that define each term. Built with Hugo and the PaperMod theme and deployed on Cloudflare Pages.</p>",
+  "version": "1.12.0",
   "upload_type": "software",
   "license": "MIT",
   "access_right": "open",
@@ -16,7 +16,9 @@
     "Hugo",
     "academic site",
     "datasets",
-    "protocol"
+    "protocol",
+    "field vocabulary map",
+    "AI alignment terms"
   ],
   "related_identifiers": [
     {
@@ -30,6 +32,144 @@
       "relation": "isDocumentedBy",
       "resource_type": "publication-technicalnote",
       "scheme": "url"
+    },
+    {
+      "identifier": "10.1145/3571730",
+      "relation": "cites",
+      "resource_type": "publication-article",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1145/3703155",
+      "relation": "cites",
+      "resource_type": "publication-article",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.48550/arXiv.2307.13702",
+      "relation": "cites",
+      "resource_type": "publication-article",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.48550/arXiv.2305.04388",
+      "relation": "cites",
+      "resource_type": "publication-article",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.48550/arXiv.2212.09251",
+      "relation": "cites",
+      "resource_type": "publication-article",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.48550/arXiv.2310.13548",
+      "relation": "cites",
+      "resource_type": "publication-article",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.48550/arXiv.2505.02709",
+      "relation": "cites",
+      "resource_type": "publication-article",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.48550/arXiv.2608.04066",
+      "relation": "cites",
+      "resource_type": "publication-article",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.48550/arXiv.2209.13085",
+      "relation": "cites",
+      "resource_type": "publication-article",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.48550/arXiv.2201.03544",
+      "relation": "cites",
+      "resource_type": "publication-article",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.48550/arXiv.2310.01798",
+      "relation": "cites",
+      "resource_type": "publication-article",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.48550/arXiv.2608.14109",
+      "relation": "cites",
+      "resource_type": "publication-article",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.48550/arXiv.2312.06942",
+      "relation": "cites",
+      "resource_type": "publication-article",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.48550/arXiv.2211.03540",
+      "relation": "cites",
+      "resource_type": "publication-article",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.48550/arXiv.1805.00899",
+      "relation": "cites",
+      "resource_type": "publication-article",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.48550/arXiv.2306.05685",
+      "relation": "cites",
+      "resource_type": "publication-article",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.48550/arXiv.2305.20050",
+      "relation": "cites",
+      "resource_type": "publication-article",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.48550/arXiv.2212.08073",
+      "relation": "cites",
+      "resource_type": "publication-article",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.25068440",
+      "relation": "cites",
+      "resource_type": "publication-technicalnote",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.25007067",
+      "relation": "cites",
+      "resource_type": "publication-technicalnote",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.24991806",
+      "relation": "cites",
+      "resource_type": "publication-technicalnote",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.24973434",
+      "relation": "cites",
+      "resource_type": "publication-technicalnote",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.24651196",
+      "relation": "cites",
+      "resource_type": "publication-technicalnote",
+      "scheme": "doi"
     }
   ]
 }
