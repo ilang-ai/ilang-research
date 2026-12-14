@@ -9,8 +9,10 @@
   {{- with .sameAs }}{{ $t = merge $t (dict "sameAs" .) }}{{ end -}}
   {{- $terms = $terms | append $t -}}
   {{- range .citations -}}
-    {{- $cites = $cites | append (dict "@type" "ScholarlyArticle" "name" .name "identifier" (printf "https://doi.org/%s" .doi) "url" .url "datePublished" .datePublished) -}}
+    {{- $authors := slice -}}
+    {{- range .authors }}{{ $authors = $authors | append (dict "@type" "Person" "name" .) }}{{ end -}}
+    {{- $cites = $cites | append (dict "@type" "ScholarlyArticle" "name" .name "headline" .name "author" $authors "identifier" (printf "https://doi.org/%s" .doi) "url" .url "datePublished" (printf "%sT00:00:00+00:00" .datePublished)) -}}
   {{- end -}}
 {{- end }}
-<script type="application/ld+json">{{ (dict "@context" "https://schema.org" "@type" "DefinedTermSet" "@id" $page.Permalink "name" $page.Title "url" $page.Permalink "description" $page.Description "inLanguage" "en" "datePublished" ($page.Date.Format "2006-01-02") "author" (dict "@type" "Organization" "name" "iLang Inc." "url" "https://ilang.ai") "hasDefinedTerm" $terms "citation" $cites) | jsonify | safeJS }}</script>
+<script type="application/ld+json">{{ (dict "@context" "https://schema.org" "@type" "DefinedTermSet" "@id" $page.Permalink "name" $page.Title "url" $page.Permalink "description" $page.Description "inLanguage" "en" "datePublished" ($page.Date.Format "2006-01-02T15:04:05-07:00") "author" (dict "@type" "Organization" "name" "iLang Inc." "url" "https://ilang.ai") "hasDefinedTerm" $terms "citation" $cites) | jsonify | safeJS }}</script>
 {{- end }}
