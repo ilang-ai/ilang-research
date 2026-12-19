@@ -13,8 +13,8 @@ authors:
 repository-code: "https://github.com/ilang-ai/ilang-research"
 url: "https://github.com/ilang-ai/ilang-research"
 license: MIT
-version: "1.13.2"
-date-released: "2026-12-15"
+version: "1.14.0"
+date-released: "2026-12-18"
 keywords:
   - iLang
   - research website
